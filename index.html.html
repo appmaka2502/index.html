@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>CT FTO Fieldbook</title>
+<style>
+:root{--bg:#111315;--panel:#1b1f22;--panel2:#242a2e;--ink:#f4f1eb;--muted:#a8aaa8;--accent:#d4774d;--line:#343a3e;--good:#8fc5a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:26px 18px 20px;background:linear-gradient(135deg,#29201d,#17191b 65%);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{font-size:clamp(27px,5vw,42px);line-height:1.05;margin:0 0 8px;letter-spacing:-1.2px}header p{margin:0;color:#c9c3bb}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}.tab,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}.tab.active,.btn.primary{background:var(--accent);border-color:var(--accent);color:#171311}
+.controls{display:grid;grid-template-columns:1fr 220px;gap:10px;margin:14px 0}input,select{width:100%;background:#0d0f10;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:13px;font:inherit}
+main{padding:18px 0 50px}.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin:10px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 35px #0003}
+.tag{display:inline-block;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px}
+.question{font-size:clamp(22px,4vw,31px);font-weight:800;line-height:1.2;letter-spacing:-.5px}
+.answer{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:#dedbd5;white-space:pre-wrap}
+.answer.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.btn:disabled{opacity:.35;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.mini{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:13px}.mini h3{margin:0 0 7px;color:var(--accent);font-size:14px}.mini p{margin:0;color:#dedbd5}
+.note{background:#241e1b;border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px;color:#ddd;margin:14px 0;font-size:14px}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:20px 0 35px}
+@media(max-width:600px){.controls{grid-template-columns:1fr}.card{min-height:340px}.tab{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Connecticut • Patrol training</div>
+<h1>CT FTO Fieldbook</h1>
+<p>Field-reference flashcards for Connecticut motor vehicle, criminal law, traffic stops, and Manchester ordinances.</p>
+</div></header>
+<main class="wrap">
+<nav aria-label="Study sections">
+<button class="tab active" data-view="cards">Flashcards</button>
+<button class="tab" data-view="browse">Browse all</button>
+<button class="tab" data-view="quiz">Quick quiz</button>
+<button class="tab" data-view="sources">Sources & notes</button>
+</nav>
+<div id="cardsView">
+<div class="controls"><input id="search" placeholder="Search statute, topic, keyword…"><select id="category"><option value="all">All categories</option></select></div>
+<div class="meta"><span id="count">Loading cards…</span><span id="position">1 / 1</span></div>
+<section class="card" aria-live="polite">
+<div><div class="tag" id="tag"></div><div class="question" id="question"></div><div class="answer hidden" id="answer"></div></div>
+<div class="actions"><button class="btn primary" id="reveal">Reveal answer</button><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button><button class="btn" id="shuffle">Shuffle</button></div>
+</section>
+</div>
+<div id="browseView" hidden><div class="controls"><input id="browseSearch" placeholder="Filter cards…"><select id="browseCategory"><option value="all">All categories</option></select></div><div class="grid" id="browseList"></div></div>
+<div id="quizView" hidden><div class="mini"><h2>Quick recall</h2><p id="quizQ"></p><div class="actions"><button class="btn primary" id="quizShow">Show answer</button><button class="btn" id="quizNext">Next question</button></div><p id="quizA" class="answer hidden"></p></div></div>
+<div id="sourcesView" hidden>
+<div class="note"><strong>Training aid, not legal advice.</strong> This is a study index, not a complete or authoritative list of every Connecticut infraction, payable fine, local traffic order, or ordinance. Confirm current statute text, amendments, court fine schedule, department policy, and supervisor direction before taking enforcement action.</div>
+<div class="grid">
+<div class="mini"><h3>Connecticut General Statutes</h3><p><a href="https://www.cga.ct.gov/current/pub/titles.htm" target="_blank" rel="noopener">Current titles and statutes</a></p></div>
+<div class="mini"><h3>Title 14 — Motor vehicles</h3><p><a href="https://www.cga.ct.gov/current/pub/chap_248.htm" target="_blank" rel="noopener">Chapter 248: Vehicle highway use</a><br><a href="https://www.cga.ct.gov/current/pub/chap_249.htm" target="_blank" rel="noopener">Chapter 249: Traffic control and highway safety</a></p></div>
+<div class="mini"><h3>Infractions and fines</h3><p><a href="https://www.cga.ct.gov/current/pub/chap_881b.htm" target="_blank" rel="noopener">Chapter 881b: Infractions and fines</a></p></div>
+<div class="mini"><h3>Connecticut Penal Code</h3><p><a href="https://www.cga.ct.gov/current/pub/chap_952.htm" target="_blank" rel="noopener">Chapter 952: Penal Code offenses</a></p></div>
+<div class="mini"><h3>Manchester ordinances</h3><p><a href="https://ecode360.com/MA1598" target="_blank" rel="noopener">Manchester Code of Ordinances</a>. Search Chapters 209, 304, and 307 and verify the current text.</p></div>
+</div></div>
+<footer>CT FTO Fieldbook • Single-file offline-friendly study app • Verify current law and local orders before enforcement.</footer>
+</main>
+<script>
+"use strict";
+const cards = [
+["MV / Stop","What is the basic legal threshold for a traffic stop?","A stop is a seizure and generally requires reasonable suspicion that a law has been violated. The officer should be able to articulate specific, objective facts—not a hunch. See the Fourth Amendment and Connecticut constitutional protections."],
+["MV / Stop","What is the difference between reasonable suspicion and probable cause?","Reasonable suspicion is a particularized, objective basis to suspect criminal activity; it is less demanding than probable cause. Probable cause exists when the facts would lead a reasonable person to believe an offense has been or is being committed."],
+["MV / Stop","What should a traffic-stop report clearly document?","Reason for the stop; observed facts; location and time; vehicle and occupants; statements; records checks; actions taken; consent or refusal; searches and their legal basis; citations/warnings; disposition. Separate observations from conclusions."],
+["MV / Stop","What is the Rodriguez rule for extending a traffic stop?","A traffic stop may last only as long as reasonably necessary to address its traffic mission and related safety tasks. Without independent reasonable suspicion, an officer generally may not extend the stop to investigate unrelated matters."],
+["MV / Stop","When may an officer frisk a person during a stop?","A frisk is not automatic. It requires reasonable suspicion that the person is armed and dangerous, and is limited to a protective pat-down for weapons. Document the specific safety facts."],
+["MV / Stop","What is the automobile exception?","With probable cause to believe a vehicle contains evidence or contraband, police may generally search areas and containers in the vehicle where the object of the search could reasonably be found. Scope is limited by the object sought."],
+["MV / Stop","Does consent to search have to be voluntary?","Yes. Consent must be voluntary under the totality of circumstances, not the product of coercion. Clarify who consented, what was said, the scope, and whether consent was limited or withdrawn."],
+["MV / Stop","When does Miranda generally apply?","Miranda warnings are generally required before custodial interrogation. Custody and interrogation are separate requirements; a routine traffic stop is generally not custody for Miranda purposes, but circumstances can change."],
+["MV / Stop","What is the plain-view doctrine?","An officer may seize evidence without a warrant when lawfully present, the item's incriminating character is immediately apparent (probable cause), and the officer has lawful access to it."],
+["MV / Stop","What is the difference between a citation and an arrest?","A citation is a notice to appear or respond under the applicable procedure; an arrest is a seizure of the person based on lawful authority. Follow statute, policy, and current court procedures."],
+["MV / Traffic","Where do you verify the exact current fine for a Connecticut infraction?","Use the current Centralized Infractions Bureau / Judicial Branch schedule and applicable statutes. Do not rely on an old fine list, a prior citation, or a memory card."],
+["MV / Traffic","What does CGS §14-219 generally address?","Speeding. The exact subsection, limit, vehicle type, location, and current fine schedule matter. Confirm the current statute and posted/regulatory limit before citing."],
+["MV / Traffic","What does CGS §14-222 generally address?","Reckless driving. The statute contains specific conduct and circumstances; articulate the driving behavior and facts supporting the applicable subsection rather than using the label alone."],
+["MV / Traffic","What does CGS §14-224 generally address?","Evasion of responsibility and certain racing/street-takeover-related conduct. Read the current subsection carefully; different conduct has different elements and penalties."],
+["MV / Traffic","What does CGS §14-227a address?","Operating under the influence. Apply the current statutory elements and procedures; observe department policy for roadside investigation, testing, implied-consent advisements, and documentation."],
+["MV / Traffic","What does CGS §14-296aa address?","Use of a hand-held mobile telephone or mobile electronic device while driving, subject to statutory definitions and exceptions. Verify the current text and applicable exceptions."],
+["MV / Traffic","What does CGS §14-100a generally address?","Seat belt and child restraint requirements. The statute contains distinct requirements by age, seating position, and restraint type; verify the current subsection."],
+["MV / Traffic","What does CGS §14-230 generally address?","Driving on the right side of the highway, subject to statutory exceptions. Confirm roadway configuration and the applicable subsection."],
+["MV / Traffic","What does CGS §14-236 generally address?","Following too closely. Be prepared to articulate the vehicle spacing, speed, traffic, roadway, and conditions supporting the violation."],
+["MV / Traffic","What does CGS §14-237 generally address?","Passing vehicles proceeding in the same direction. Check the exact passing rule and any statutory exceptions."],
+["MV / Traffic","What does CGS §14-238 generally address?","When overtaking on the right is permitted. Confirm lane/roadway configuration and statutory conditions."],
+["MV / Traffic","What does CGS §14-239 generally address?","Limitations on overtaking on the left. Identify the specific prohibited circumstance and confirm exceptions."],
+["MV / Traffic","What does CGS §14-240 generally address?","Passing a vehicle stopped at a crosswalk. Pay particular attention to pedestrian safety and the statutory conditions."],
+["MV / Traffic","What does CGS §14-241 generally address?","Turning at intersections. Identify the required signal, lane position, and turn movement under the applicable subsection."],
+["MV / Traffic","What does CGS §14-242 generally address?","Signals for turning, stopping, or decreasing speed. Verify the required signal and distance/timing in the current text."],
+["MV / Traffic","What does CGS §14-243 generally address?","Signals by hand and arm. Confirm the statutory signal and circumstances."],
+["MV / Traffic","What does CGS §14-244 generally address?","Driving through safety zones. Identify the marked safety zone and the conduct prohibited by the current statute."],
+["MV / Traffic","What does CGS §14-245 generally address?","Entering or crossing a highway from a private road or driveway. Articulate the failure to yield or other applicable conduct."],
+["MV / Traffic","What does CGS §14-246 generally address?","Entering a through highway. Confirm the traffic control and right-of-way facts."],
+["MV / Traffic","What does CGS §14-247 generally address?","Approaching or crossing an intersection. Review the current right-of-way requirements and applicable control devices."],
+["MV / Traffic","What does CGS §14-248 generally address?","Right-of-way at intersections. Apply the exact statutory rule to the roadway layout and vehicle movements."],
+["MV / Traffic","What does CGS §14-249 generally address?","Right-of-way at stop signs. Document sign placement, approach, stopping behavior, and conflicting traffic."],
+["MV / Traffic","What does CGS §14-250 generally address?","Right-of-way at yield signs. Confirm the sign and whether the driver yielded as required."],
+["MV / Traffic","What does CGS §14-251 generally address?","Obedience to traffic control signals. Identify the signal indication and the vehicle's position/movement."],
+["MV / Traffic","What does CGS §14-252 generally address?","Pedestrian control signals. Confirm the signal phase and pedestrian movement."],
+["MV / Traffic","What does CGS §14-283b generally address?","Move-over requirements for certain stationary emergency, maintenance, or other designated vehicles. Verify the current covered vehicles, roadway conditions, and required action."],
+["MV / Traffic","What does CGS §14-299 generally address?","Rules concerning traffic signs and signals and obedience to them. Use the specific applicable provision and sign/control facts."],
+["MV / Traffic","What does CGS §14-298 generally empower?","The traffic authority may regulate traffic and establish rules under statutory authority. Local traffic orders and posted signs should be verified."],
+["MV / Traffic","What does CGS §14-12 generally concern?","Motor vehicle registration. Verify registration status, vehicle class, statutory exceptions, and the precise applicable subsection."],
+["MV / Traffic","What does CGS §14-36 generally concern?","Driver licensing and operation requirements. Confirm license class, restrictions, status, and statutory exceptions."],
+["MV / Traffic","What does CGS §14-213b generally concern?","Required automobile insurance. Verify the current statute, vehicle status, and any applicable exception or proof procedure."],
+["MV / Traffic","What does CGS §14-80h generally concern?","Tinted windows and window light transmission requirements. Use current statutory/regulatory standards and any medical or vehicle exceptions; do not guess a percentage."],
+["MV / Traffic","What does CGS §14-99f generally concern?","Motor vehicle lighting requirements. Check the specific lamp, color, position, and operating condition under the current text."],
+["MV / Traffic","What does CGS §14-96a and following generally concern?","Motor vehicle lighting equipment and related requirements. Identify the actual equipment defect and consult the relevant subsection."],
+["MV / Traffic","What does CGS §14-80 generally concern?","Vehicle equipment and safety requirements in the relevant statutory provisions. Identify the specific defect and verify the subsection."],
+["MV / Traffic","What does CGS §14-100 generally concern?","Vehicle equipment and related safety provisions; consult current text for the exact requirement rather than relying on a broad title."],
+["MV / Traffic","What does CGS §14-215 generally concern?","Operating a motor vehicle while the operator's license or right to operate is suspended or revoked. Verify status, notice/knowledge requirements, and the correct subsection."],
+["MV / Traffic","What does CGS §14-222a generally concern?","Certain negligent or prohibited driving conduct. Read the current subsection and distinguish it from reckless driving under §14-222."],
+["MV / Traffic","What does CGS §14-296aa prohibit in general?","Certain use of a hand-held mobile telephone or mobile electronic device while operating a motor vehicle, subject to statutory exceptions."],
+["Criminal","What are the six degrees of larceny in Connecticut?","Larceny is classified by degree under CGS §§53a-122 through 53a-125b. Degree depends on value and/or special circumstances. Verify the current threshold and elements; do not rely on memorized dollar amounts."],
+["Criminal","What is larceny in the first degree?","CGS §53a-122. A class B felony, involving specified high-value property or listed aggravating circumstances. Check current value thresholds and every statutory alternative."],
+["Criminal","What is larceny in the second degree?","CGS §53a-123. A class C felony, based on specified value or circumstances. Verify the current elements and thresholds."],
+["Criminal","What is larceny in the third degree?","CGS §53a-124. A class D felony under specified value/circumstance alternatives. Verify current text."],
+["Criminal","What is larceny in the fourth degree?","CGS §53a-125. A class A misdemeanor under the statutory value/circumstance rules. Verify current text."],
+["Criminal","What is larceny in the fifth degree?","CGS §53a-125a. A class B misdemeanor under the statutory value/circumstance rules. Verify current text."],
+["Criminal","What is larceny in the sixth degree?","CGS §53a-125b. A class C misdemeanor under the statutory value/circumstance rules. Verify current text."],
+["Criminal","What is the core concept of larceny?","Wrongfully taking, obtaining, or withholding property from an owner with the required intent to deprive the owner of it or appropriate it, as defined in CGS §53a-119. Identify the exact statutory method."],
+["Criminal","What is burglary in the third degree?","CGS §53a-103. Generally unlawful entry or remaining in a building with intent to commit a crime therein, subject to statutory elements and exceptions. Class D felony."],
+["Criminal","What is burglary in the second degree?","CGS §53a-102. Burglary with specified aggravating circumstances, including statutory factors involving dwelling status and presence of another person. Class C felony; verify exact elements."],
+["Criminal","What is burglary in the first degree?","CGS §53a-101. Includes specified aggravating circumstances such as being armed, causing or threatening physical injury, or certain dwelling-related conduct. Class B felony; check exact subsection."],
+["Criminal","What is home invasion?","CGS §53a-100aa. A separate serious offense with specific dwelling-entry, intent, and occupant-related elements. Read the current statute; do not treat every residential burglary as home invasion."],
+["Criminal","What is robbery in the third degree?","CGS §53a-136. In general, larceny from a person using or threatening immediate physical force for the statutory purpose. Class D felony."],
+["Criminal","What is robbery in the second degree?","CGS §53a-135. Robbery with specified aggravating circumstances. Class C felony; confirm the exact statutory alternative."],
+["Criminal","What is robbery in the first degree?","CGS §53a-134. Robbery with specified aggravating circumstances, including certain weapon or injury circumstances. Class B felony; verify exact elements."],
+["Criminal","What is assault in the third degree?","CGS §53a-61. Generally intentional, reckless, or negligent conduct causing the specified physical injury, depending on subsection. Class A misdemeanor."],
+["Criminal","What is assault in the second degree?","CGS §53a-60. Contains several alternatives involving intent, injury, weapons, or other circumstances. Generally a felony; read the precise subsection."],
+["Criminal","What is assault in the first degree?","CGS §53a-59. Serious assault involving specified intent, serious physical injury, weapon, or other statutory circumstances. Class B felony in many circumstances; check subsection and exceptions."],
+["Criminal","What is breach of peace in the second degree?","CGS §53a-181. Prohibits specified conduct such as fighting, tumultuous/threatening behavior, or other listed acts with the required intent or circumstances. Class B misdemeanor."],
+["Criminal","What is disorderly conduct?","CGS §53a-182. Covers specified conduct with intent to cause inconvenience, annoyance, or alarm, or recklessly creating a risk thereof. Class C misdemeanor. Apply the exact statutory alternative."],
+["Criminal","What is criminal trespass in the first degree?","CGS §53a-107. Includes entering or remaining in premises in specified circumstances after notice or when legally prohibited, with the required intent. Class A misdemeanor."],
+["Criminal","What is criminal trespass in the second degree?","CGS §53a-108. Knowingly entering or remaining unlawfully in or on premises under the statutory circumstances. Class B misdemeanor."],
+["Criminal","What is criminal trespass in the third degree?","CGS §53a-109. Knowingly entering or remaining unlawfully in or on premises under the statutory circumstances. Class C misdemeanor."],
+["Criminal","What is criminal mischief in the third degree?","CGS §53a-117. Intentionally or recklessly damaging property of another, or certain other specified conduct. Class B misdemeanor; verify value and damage provisions."],
+["Criminal","What is criminal mischief in the second degree?","CGS §53a-116. Property damage meeting statutory value or circumstance requirements. Class A misdemeanor; verify current threshold."],
+["Criminal","What is criminal mischief in the first degree?","CGS §53a-115. Property damage meeting statutory value or aggravating circumstances. Class D felony; verify current threshold and elements."],
+["Criminal","What is stalking in the third degree?","CGS §53a-181d. Repeated conduct directed at a specific person that meets the statutory fear/emotional-distress standard. Class B misdemeanor; document course of conduct."],
+["Criminal","What is stalking in the second degree?","CGS §53a-181c. A more serious stalking offense with specified conduct and circumstances. Class A misdemeanor; verify current text."],
+["Criminal","What is stalking in the first degree?","CGS §53a-181b. Includes specified aggravating circumstances and is a felony. Read exact statutory elements."],
+["Criminal","What is criminal attempt?","CGS §53a-49. With the required intent, a person takes a substantial step strongly corroborative of the criminal purpose. Distinguish preparation from a substantial step."],
+["Criminal","What is criminal conspiracy?","CGS §53a-48. Intent to engage in or cause a crime, agreement with one or more persons, and an overt act by a conspirator where required. Identify agreement evidence and overt act."],
+["Criminal","What is criminal possession of a firearm?","Several statutes address firearm possession and status. Identify the exact firearm type, location, person's status, permit/eligibility, and applicable statute; never charge from a generic label."],
+["Manchester","What is Manchester Code Chapter 307?","Vehicles and Traffic. It includes local parking rules, accessible parking, enforcement, and other vehicle/traffic provisions. Confirm current eCode text and posted signs."],
+["Manchester","What does Manchester §307-7 address?","Overtime parking. The published ordinance text lists a $25 penalty, with a special same-zone rule in the Downtown Special Services District. Confirm current ordinance and current payment schedule."],
+["Manchester","What does Manchester §307-8 address?","Various prohibited parking locations/positions, including hydrants, loading zones, driveways, sidewalks, corners, stop signs, bus stops, double parking, and marked restrictions. Confirm the exact clause and current fine."],
+["Manchester","What does Manchester §307-9 address?","Seasonal overnight parking restrictions: the ordinance text describes 2 a.m.–6 a.m. from December 1 through April 1 on public highways and designated municipal lots. Check current dates, signs, and amendments."],
+["Manchester","What does Manchester §307-10 address?","Parking in fire lanes, including covered private-lot fire lanes. Verify posted designation and current penalty."],
+["Manchester","What does Manchester §307-12 address?","Parking certain heavy vehicles, trailers, or boats on public rights-of-way, streets, or Town property, with listed exceptions and a waiver process. Verify weight threshold and current text."],
+["Manchester","What does Manchester §307-13 address?","Registered-owner responsibility/presumption for a vehicle parked in violation, based on the registration plate, subject to the ordinance's terms."],
+["Manchester","What does Manchester §307-14 address?","Truck restrictions on North School Street between Oakland Street and North Main Street, with defined truck criteria and exceptions. Confirm current boundaries, exemptions, and signs."],
+["Manchester","What does Manchester §307-15 address?","Accessible parking requirements at certain nonresidential sites and Town roads, incorporating state law. Confirm space requirements and current CGS §14-253a."],
+["Manchester","What does Manchester §307-16 address?","Restrictions on use of accessible parking spaces: a qualifying person and valid placard/plate must be present as required. Review towing/impound provisions and exceptions."],
+["Manchester","What does Manchester §307-19 address?","Enforcement and penalties for accessible-parking violations under the local ordinance. The published text describes a $90 fine and an additional penalty after the stated period; verify current text before quoting."],
+["Manchester","What does Manchester Chapter 209 address?","Littering. Review §§209-2, 209-6, and 209-7 for litter in public places, throwing litter from vehicles, and vehicles/loads that cause litter."],
+["Manchester","What does Manchester §209-6 address?","Throwing litter from a vehicle. Identify the act, location, and evidence connecting the occupant/vehicle to the litter."],
+["Manchester","What does Manchester §209-7 address?","Vehicles that cause litter, including loads or vehicle conditions that allow material to blow or be deposited on streets or property. Verify exact ordinance language."],
+["Manchester","What does Manchester Chapter 304 address?","Operation of vehicles and boats on Town property, including provisions concerning Town property, Union Pond motorboats, hiking trails, and bikeways. Confirm exact section and posted rules."],
+["Manchester","What does Manchester §§304-3 through 304-5 address?","Motorboats on Union Pond. Check permitted craft, operating restrictions, and current posted rules."],
+["Manchester","What does Manchester §§304-6 through 304-8 address?","Use of designated hiking trails. Check vehicle prohibitions, permitted users, and posted trail rules."],
+["Manchester","What does Manchester §§304-9 through 304-11 address?","Bikeways. Check the current rules for use, prohibited conduct, and applicable posted signs."],
+["Procedure","What is the first priority when arriving at a motor vehicle stop?","Officer safety and scene assessment: choose a safe location when possible, communicate location/vehicle/occupants, observe hands and movements, and follow agency stop procedures."],
+["Procedure","What should you do before approaching a vehicle?","Observe occupants, hands, movement, hazards, passenger count, vehicle positioning, and available cover. Use department-approved tactics and do not let a checklist replace changing circumstances."],
+["Procedure","How should you explain the reason for a stop?","State the observed violation clearly and professionally. Avoid arguing; listen, document relevant statements, and remain consistent with the facts supporting the stop."],
+["Procedure","What is the difference between an admission and an excited utterance?","An admission is a party's statement offered against that party; an excited utterance is a hearsay exception requiring a startling event and a statement made while under the stress of excitement. Apply evidence rules and supervisor guidance."],
+["Procedure","What makes a report fact-based?","Use precise observations, quotes when material, measurements when available, chronological order, and distinguish what you saw/heard from what others told you or what you inferred."],
+["Procedure","What is the importance of chain of custody?","It documents the identity, handling, transfer, storage, and condition of evidence so its integrity can be evaluated. Record each transfer and follow evidence-room procedures."],
+["Procedure","What is the purpose of Miranda warnings?","To protect the Fifth Amendment privilege against compelled self-incrimination during custodial interrogation. Warnings do not automatically apply to every question or every detention."],
+["Procedure","What is the difference between detention and arrest?","A detention is a temporary seizure supported by reasonable suspicion and limited in scope/duration; an arrest is a more significant seizure requiring probable cause. Evaluate the totality of circumstances."],
+["Procedure","What is community caretaking?","A limited role in which officers assist with public safety or welfare unrelated to detecting crime. It is not a blanket exception to the warrant requirement; apply controlling law and policy."]
+];
+const $=id=>document.getElementById(id);
+let filtered=cards.map((_,i)=>i), index=0, quizIndex=0;
+const categories=[...new Set(cards.map(c=>c[0]))];
+function fillSelect(id){const el=$(id);categories.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;el.appendChild(o)})}
+fillSelect('category');fillSelect('browseCategory');
+function render(){if(!filtered.length){$('tag').textContent='No matches';$('question').textContent='Try another search or category.';$('answer').textContent='';$('position').textContent='0 / 0';$('count').textContent='0 cards';$('prev').disabled=$('next').disabled=$('reveal').disabled=true;return}
+$('prev').disabled=$('next').disabled=$('reveal').disabled=false;const c=cards[filtered[index]];$('tag').textContent=c[0];$('question').textContent=c[1];$('answer').textContent=c[2];$('answer').classList.add('hidden');$('reveal').textContent='Reveal answer';$('position').textContent=(index+1)+' / '+filtered.length;$('count').textContent=filtered.length+' matching cards • '+cards.length+' total cards'}
+function applyFilter(){const q=$('search').value.toLowerCase(),cat=$('category').value;filtered=cards.map((c,i)=>({c,i})).filter(x=>(cat==='all'||x.c[0]===cat)&&x.c.join(' ').toLowerCase().includes(q)).map(x=>x.i);index=0;render()}
+$('search').addEventListener('input',applyFilter);$('category').addEventListener('change',applyFilter);
+$('reveal').onclick=()=>{$('answer').classList.toggle('hidden');$('reveal').textContent=$('answer').classList.contains('hidden')?'Reveal answer':'Hide answer'};
+$('prev').onclick=()=>{if(filtered.length){index=(index-1+filtered.length)%filtered.length;render()}};
+$('next').onclick=()=>{if(filtered.length){index=(index+1)%filtered.length;render()}};
+$('shuffle').onclick=()=>{if(filtered.length){index=Math.floor(Math.random()*filtered.length);render()}};
+function browse(){const q=$('browseSearch').value.toLowerCase(),cat=$('browseCategory').value;const list=cards.filter(c=>(cat==='all'||c[0]===cat)&&c.join(' ').toLowerCase().includes(q));$('browseList').innerHTML='';list.forEach(c=>{const d=document.createElement('article');d.className='mini';const h=document.createElement('h3');h.textContent=c[0];const p=document.createElement('p');p.textContent=c[1];const a=document.createElement('p');a.style.marginTop='10px';a.textContent=c[2];d.append(h,p,a);$('browseList').appendChild(d)})}
+$('browseSearch').addEventListener('input',browse);$('browseCategory').addEventListener('change',browse);
+function quiz(){quizIndex=Math.floor(Math.random()*cards.length);$('quizQ').textContent=cards[quizIndex][1];$('quizA').textContent=cards[quizIndex][2];$('quizA').classList.add('hidden')}
+$('quizShow').onclick=()=>$('quizA').classList.toggle('hidden');$('quizNext').onclick=quiz;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['cards','browse','quiz','sources'].forEach(v=>$(v+'View').hidden=v!==b.dataset.view);if(b.dataset.view==='browse')browse();if(b.dataset.view==='quiz')quiz()});
+render();quiz();
+</script>
+</body>
+</html>
